@@ -1,5 +1,5 @@
 -- AlterTable
-ALTER TABLE `booking` ADD COLUMN `itineraryId` VARCHAR(191) NULL;
+ALTER TABLE `Booking` ADD COLUMN `itineraryId` VARCHAR(191) NULL;
 
 -- CreateTable
 CREATE TABLE `Itinerary` (
