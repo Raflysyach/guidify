@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/*
+ * Guidify design tokens — a warm, happy palette.
+ *  sun    = primary (sunny orange). Buttons use dark ink text on sun-500 for 7:1 contrast.
+ *  lemon  = sunshine accent (highlights, quota chips)
+ *  coral  = friendly secondary accent
+ *  sky    = calm support color (info, links on dark)
+ *  cream  = page background, ink = text
+ */
+@theme {
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Nunito", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-sun-50: #fff8ec;
+  --color-sun-100: #ffefd3;
+  --color-sun-200: #ffdca6;
+  --color-sun-300: #ffc46e;
+  --color-sun-400: #ffa63d;
+  --color-sun-500: #ff8a1f;
+  --color-sun-600: #f06a0a;
+  --color-sun-700: #c74e08;
+  --color-sun-800: #9e3d0e;
+  --color-sun-900: #7f340f;
+
+  --color-lemon-100: #fff6c7;
+  --color-lemon-200: #ffec8f;
+  --color-lemon-300: #ffdd4d;
+  --color-lemon-800: #7a5b00;
+
+  --color-coral-100: #ffe4e0;
+  --color-coral-200: #ffc8bf;
+  --color-coral-400: #ff7a66;
+  --color-coral-700: #b3321f;
+
+  --color-cream: #fffbf5;
+  --color-ink: #2a1a0e;
+  --color-ink-soft: #5c4636;
+  --color-line: #f1e2cf;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun-600);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 text-[15px] font-bold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-sun-500 text-ink hover:bg-sun-400 active:bg-sun-600;
+}
+@utility btn-secondary {
+  @apply btn border-2 border-ink/10 bg-white text-ink hover:border-sun-400 hover:bg-sun-50;
+}
+@utility btn-ghost {
+  @apply btn px-3 text-ink-soft hover:bg-sun-100 hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn border-2 border-coral-200 bg-white text-coral-700 hover:bg-coral-100;
+}
+@utility card {
+  @apply rounded-3xl border border-line bg-white;
+}
+@utility input {
+  @apply min-h-11 w-full rounded-xl border-2 border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-ink-soft/70 transition-colors focus:border-sun-500 focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-bold text-ink;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
